@@ -274,51 +274,62 @@
   <strong>⚠ v4 주요 정정:</strong> 구기자(목양 ❌), 견과류 아몬드·캐슈넛·땅콩(토양 ❌❌), 찹쌀(목양 ✓), 깻잎(양쪽 △), 수박(목양 △ — 공유불가), 녹차(양쪽 △)
 </div>
 
-<!-- ===== 목차 ===== -->
+<!-- ===== 목차 플로팅 버튼 ===== -->
 <style>
-  .toc-wrap{background:#fff;border-bottom:2px solid #e0e7ef;position:sticky;top:0;z-index:500;}
-  .toc-inner{max-width:1200px;margin:0 auto;padding:0 20px;}
-  .toc-toggle{width:100%;background:none;border:none;padding:11px 0;font-size:0.9rem;font-weight:700;color:#2d4a6b;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;}
-  .toc-toggle .toc-arrow{margin-left:auto;font-size:0.72rem;color:#888;transition:transform 0.2s;}
-  .toc-nav{display:none;padding:4px 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 16px;}
-  .toc-nav.open{display:grid;}
-  .toc-nav a{text-decoration:none;color:#1a2636;font-size:0.83rem;padding:6px 4px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
-  .toc-nav a:hover{color:#2d4a6b;background:#f4f8ff;border-radius:4px;}
-  .toc-nav a.mok{color:#2e7d32;}
-  .toc-nav a.to{color:#c06000;}
-  @media(max-width:768px){.toc-nav{grid-template-columns:1fr 1fr;}.toc-toggle{font-size:0.85rem;}}
+  .toc-fab{position:fixed;bottom:30px;left:30px;width:60px;height:60px;background:linear-gradient(135deg,#2e7d32,#1b5e20);color:white;border:none;border-radius:50%;font-size:1.4rem;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,0.35);z-index:1000;transition:transform 0.2s,box-shadow 0.2s;}
+  .toc-fab:hover{transform:scale(1.1);box-shadow:0 6px 24px rgba(0,0,0,0.45);}
+  .toc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:2000;justify-content:flex-end;align-items:flex-end;padding:30px 30px 100px 30px;}
+  .toc-overlay.open{display:flex;}
+  .toc-panel{background:white;border-radius:16px;width:100%;max-width:340px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden;}
+  .toc-panel-header{background:linear-gradient(135deg,#2e7d32,#1b5e20);color:white;padding:14px 20px;font-size:0.95rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+  .toc-panel-close{background:none;border:none;color:white;font-size:1.1rem;cursor:pointer;opacity:0.8;line-height:1;}
+  .toc-panel nav{padding:8px 0;}
+  .toc-panel nav a{display:block;padding:11px 20px;font-size:0.88rem;color:#1a2636;cursor:pointer;border-bottom:1px solid #f4f4f4;transition:background 0.1s;}
+  .toc-panel nav a:hover{background:#f0f7f0;}
+  .toc-panel nav a:last-child{border-bottom:none;}
+  .toc-panel nav a.mok{color:#2e7d32;font-weight:600;}
+  .toc-panel nav a.to{color:#c06000;font-weight:600;}
+  @media(max-width:768px){
+    .toc-fab{bottom:20px;left:20px;width:52px;height:52px;font-size:1.2rem;}
+    .toc-overlay{padding:20px 16px 90px 16px;}
+    .toc-panel{max-width:100%;}
+  }
 </style>
-<div class="toc-wrap">
-  <div class="toc-inner">
-    <button class="toc-toggle" id="tocBtn" onclick="toggleToc()">
+
+<button class="toc-fab" onclick="openToc()" title="목차">📋</button>
+
+<div class="toc-overlay" id="tocOverlay" onclick="closeTocOutside(event)">
+  <div class="toc-panel">
+    <div class="toc-panel-header">
       <span>📋 목차</span>
-      <span class="toc-arrow" id="tocArrow">▼</span>
-    </button>
-    <nav class="toc-nav open" id="tocNav">
-      <a onclick="scrollTo('s1')">1. 체질 개요</a>
-      <a onclick="scrollTo('s2')">2. 장부 오행도</a>
-      <a class="mok" onclick="scrollTo('s3')">3. 김영상 — 목양체질 음식표</a>
-      <a class="to"  onclick="scrollTo('s4')">4. 김혜인 — 토양체질 음식표</a>
-      <a onclick="scrollTo('s5')">5. 공유 가능 음식 분석</a>
-      <a onclick="scrollTo('s6')">6. 현실 음식 심화 분석</a>
-      <a onclick="scrollTo('s7')">7. 2주 공유 식단표</a>
-      <a onclick="scrollTo('s8')">8. 공유 레시피</a>
-      <a onclick="scrollTo('s9')">9. 개인별 별도 식사 가이드</a>
-      <a onclick="scrollTo('s10')">10. 개인별 영양제 가이드</a>
+      <button class="toc-panel-close" onclick="closeToc()">✕</button>
+    </div>
+    <nav>
+      <a onclick="goSection('s1')">1. 체질 개요</a>
+      <a onclick="goSection('s2')">2. 장부 오행도</a>
+      <a class="mok" onclick="goSection('s3')">3. 김영상 — 목양체질 음식표</a>
+      <a class="to"  onclick="goSection('s4')">4. 김혜인 — 토양체질 음식표</a>
+      <a onclick="goSection('s5')">5. 공유 가능 음식 분석</a>
+      <a onclick="goSection('s6')">6. 현실 음식 심화 분석</a>
+      <a onclick="goSection('s7')">7. 2주 공유 식단표</a>
+      <a onclick="goSection('s8')">8. 공유 레시피</a>
+      <a onclick="goSection('s9')">9. 개인별 별도 식사 가이드</a>
+      <a onclick="goSection('s10')">10. 개인별 영양제 가이드</a>
     </nav>
   </div>
 </div>
+
 <script>
-  function scrollTo(id){
-    var el=document.getElementById(id);
-    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+  function goSection(id){
+    closeToc();
+    setTimeout(function(){
+      var el=document.getElementById(id);
+      if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+    },200);
   }
-  function toggleToc(){
-    var nav=document.getElementById('tocNav');
-    var arrow=document.getElementById('tocArrow');
-    var open=nav.classList.toggle('open');
-    arrow.textContent=open?'▲':'▼';
-  }
+  function openToc(){document.getElementById('tocOverlay').classList.add('open');}
+  function closeToc(){document.getElementById('tocOverlay').classList.remove('open');}
+  function closeTocOutside(e){if(e.target===document.getElementById('tocOverlay'))closeToc();}
 </script>
 
 <div class="container">
