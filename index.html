@@ -275,31 +275,50 @@
 </div>
 
 <!-- ===== 목차 ===== -->
-<div style="background:#fff;border-bottom:1px solid #e0e7ef;padding:0;">
-  <div style="max-width:1200px;margin:0 auto;">
-    <details id="tocDetails" open>
-      <summary style="cursor:pointer;padding:12px 24px;font-size:0.9rem;font-weight:700;color:#2d4a6b;list-style:none;display:flex;align-items:center;gap:8px;user-select:none;">
-        <span>📋 목차</span><span id="tocArrow" style="margin-left:auto;font-size:0.75rem;color:#888;">▲ 접기</span>
-      </summary>
-      <nav style="padding:8px 24px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 20px;">
-        <a href="#s1" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">1. 체질 개요</a>
-        <a href="#s2" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">2. 장부 오행도</a>
-        <a href="#s3" style="text-decoration:none;color:#2e7d32;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">3. 김영상 — 목양체질 음식표</a>
-        <a href="#s4" style="text-decoration:none;color:#c06000;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">4. 김혜인 — 토양체질 음식표</a>
-        <a href="#s5" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">5. 공유 가능 음식 분석</a>
-        <a href="#s6" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">6. 현실 음식 심화 분석</a>
-        <a href="#s7" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">7. 2주 공유 식단표</a>
-        <a href="#s8" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">8. 공유 레시피</a>
-        <a href="#s9" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">9. 개인별 별도 식사 가이드</a>
-        <a href="#s10" style="text-decoration:none;color:#1a2636;font-size:0.85rem;padding:5px 0;border-bottom:1px solid #f0f0f0;">10. 개인별 영양제 가이드</a>
-      </nav>
-    </details>
+<style>
+  .toc-wrap{background:#fff;border-bottom:2px solid #e0e7ef;position:sticky;top:0;z-index:500;}
+  .toc-inner{max-width:1200px;margin:0 auto;padding:0 20px;}
+  .toc-toggle{width:100%;background:none;border:none;padding:11px 0;font-size:0.9rem;font-weight:700;color:#2d4a6b;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;}
+  .toc-toggle .toc-arrow{margin-left:auto;font-size:0.72rem;color:#888;transition:transform 0.2s;}
+  .toc-nav{display:none;padding:4px 0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 16px;}
+  .toc-nav.open{display:grid;}
+  .toc-nav a{text-decoration:none;color:#1a2636;font-size:0.83rem;padding:6px 4px;border-bottom:1px solid #f0f0f0;cursor:pointer;}
+  .toc-nav a:hover{color:#2d4a6b;background:#f4f8ff;border-radius:4px;}
+  .toc-nav a.mok{color:#2e7d32;}
+  .toc-nav a.to{color:#c06000;}
+  @media(max-width:768px){.toc-nav{grid-template-columns:1fr 1fr;}.toc-toggle{font-size:0.85rem;}}
+</style>
+<div class="toc-wrap">
+  <div class="toc-inner">
+    <button class="toc-toggle" id="tocBtn" onclick="toggleToc()">
+      <span>📋 목차</span>
+      <span class="toc-arrow" id="tocArrow">▼</span>
+    </button>
+    <nav class="toc-nav open" id="tocNav">
+      <a onclick="scrollTo('s1')">1. 체질 개요</a>
+      <a onclick="scrollTo('s2')">2. 장부 오행도</a>
+      <a class="mok" onclick="scrollTo('s3')">3. 김영상 — 목양체질 음식표</a>
+      <a class="to"  onclick="scrollTo('s4')">4. 김혜인 — 토양체질 음식표</a>
+      <a onclick="scrollTo('s5')">5. 공유 가능 음식 분석</a>
+      <a onclick="scrollTo('s6')">6. 현실 음식 심화 분석</a>
+      <a onclick="scrollTo('s7')">7. 2주 공유 식단표</a>
+      <a onclick="scrollTo('s8')">8. 공유 레시피</a>
+      <a onclick="scrollTo('s9')">9. 개인별 별도 식사 가이드</a>
+      <a onclick="scrollTo('s10')">10. 개인별 영양제 가이드</a>
+    </nav>
   </div>
 </div>
 <script>
-  document.getElementById('tocDetails').addEventListener('toggle',function(){
-    document.getElementById('tocArrow').textContent=this.open?'▲ 접기':'▼ 펼치기';
-  });
+  function scrollTo(id){
+    var el=document.getElementById(id);
+    if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+  }
+  function toggleToc(){
+    var nav=document.getElementById('tocNav');
+    var arrow=document.getElementById('tocArrow');
+    var open=nav.classList.toggle('open');
+    arrow.textContent=open?'▲':'▼';
+  }
 </script>
 
 <div class="container">
